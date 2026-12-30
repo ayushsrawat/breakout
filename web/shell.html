@@ -102,6 +102,23 @@
         canvasEl.focus();
       });
 
+      // miniaudio's built-in unlock only listens for click/touchend, so keyboard-only
+      // players (Enter / Space / A / D) would leave the Web AudioContext suspended.
+      function unlockWebAudio() {
+        var ma = window.miniaudio;
+        if (!ma || !ma.devices) return;
+        for (var i = 0; i < ma.devices.length; i++) {
+          var device = ma.devices[i];
+          if (device && device.webaudio && device.webaudio.state === "suspended") {
+            device.webaudio.resume().catch(function () {});
+          }
+        }
+      }
+
+      ["keydown", "pointerdown", "click", "touchend"].forEach(function (evt) {
+        window.addEventListener(evt, unlockWebAudio, { capture: true, passive: true });
+      });
+
       var Module = {
         canvas: canvasEl,
         setStatus: function (text) {
