@@ -92,5 +92,5 @@ void PlayerDraw(const Player *player)
 
     // Crisp rim outline.
     Color borderCol = player->hitFlash > 0.0f ? COL_WHITE : (Color){ 195, 242, 255, 220 };
-    DrawRectangleRoundedLines(r, PADDLE_CORNER_ROUND, 8, 1.5f, borderCol);
+    DrawRectangleRoundedLinesEx(r, PADDLE_CORNER_ROUND, 8, 1.5f, borderCol);
 }

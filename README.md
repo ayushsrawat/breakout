@@ -31,7 +31,7 @@ cmake --build build
 ./build/neon_arcade
 ```
 
-`CMakeLists.txt` checks for an installed `raylib` CMake package first, then `pkg-config`, and finally falls back to a vendored copy in `thirdparty/raylib` if present.
+The project vendors raylib 6.2.0 in `thirdparty/raylib`, so no system Raylib installation is required.
 
 ### Linux
 

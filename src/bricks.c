@@ -166,6 +166,6 @@ void BricksDraw(const BrickGrid *grid, float time)
             (unsigned char)((int)c.b + ((255 - (int)c.b) / 3)),
             235
         };
-        DrawRectangleRoundedLines(r, 0.28f, 6, 1.8f, border);
+        DrawRectangleRoundedLinesEx(r, 0.28f, 6, 1.8f, border);
     }
 }
