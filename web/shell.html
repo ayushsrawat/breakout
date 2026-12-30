@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Arcade</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #080b18;
+        color: #f2f5ff;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      #game-wrapper {
+        position: relative;
+        width: min(100vw, calc(100vh * 16 / 9));
+        max-width: 1280px;
+        aspect-ratio: 16 / 9;
+        box-shadow: 0 0 40px rgba(53, 217, 255, 0.16);
+        border: 1px solid rgba(53, 217, 255, 0.25);
+        background: #080b18;
+      }
+
+      canvas.emscripten {
+        display: block;
+        width: 100%;
+        height: 100%;
+        outline: none;
+        background: #080b18;
+      }
+
+      #status {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        letter-spacing: 0.12em;
+        color: #35d9ff;
+        background: #080b18;
+        transition: opacity 0.25s ease;
+      }
+
+      #status.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      #hint {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #8993ad;
+        text-align: center;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-wrapper">
+      <div id="status">LOADING...</div>
+      <canvas
+        class="emscripten"
+        id="canvas"
+        tabindex="-1"
+        oncontextmenu="event.preventDefault()"
+      ></canvas>
+    </div>
+    <div id="hint">
+      A/D, Arrows, or Mouse: Move &nbsp;|&nbsp; Space / Click: Launch &nbsp;|&nbsp; P / Esc: Pause &nbsp;|&nbsp; M: Mute
+    </div>
+
+    <script>
+      var statusEl = document.getElementById("status");
+      var canvasEl = document.getElementById("canvas");
+
+      window.addEventListener(
+        "keydown",
+        function (e) {
+          if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(e.key)) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      canvasEl.addEventListener("click", function () {
+        canvasEl.focus();
+      });
+
+      var Module = {
+        canvas: canvasEl,
+        setStatus: function (text) {
+          if (!text) {
+            statusEl.classList.add("hidden");
+          } else {
+            statusEl.textContent = text;
+            statusEl.classList.remove("hidden");
+          }
+        },
+        onRuntimeInitialized: function () {
+          statusEl.classList.add("hidden");
+          canvasEl.focus();
+        },
+      };
+    </script>
+    {{{ SCRIPT }}}
+  </body>
+</html>

@@ -41,6 +41,37 @@ Install CMake, a C17 compiler, and Raylib development headers (via your package 
 
 Install CMake, a C17 compiler (MSVC or MinGW-w64), and Raylib (e.g. via vcpkg or the official Raylib installer), then configure with `-DCMAKE_PREFIX_PATH=<path-to-raylib>` if needed and build.
 
+### Web (WebAssembly)
+
+Install the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html) and activate it (`source emsdk_env.sh`), then build:
+
+```bash
+emcmake cmake -S . -B build-web -DCMAKE_BUILD_TYPE=Release
+cmake --build build-web
+```
+
+When building with Emscripten, CMake automatically fetches and builds Raylib 6.2 for the web platform (`PLATFORM=Web`) and uses `web/shell.html` as the HTML wrapper, outputting:
+
+- `build-web/neon_arcade.html`
+- `build-web/neon_arcade.js`
+- `build-web/neon_arcade.wasm`
+
+To test locally (browsers block loading `.wasm` directly over `file://`):
+
+```bash
+python3 -m http.server -d build-web 8000
+```
+
+Then open `http://localhost:8000/neon_arcade.html`.
+
+#### GitHub Pages
+
+A workflow is included at `.github/workflows/pages.yml` that builds the WebAssembly target and deploys it to GitHub Pages on every push to `main`. To enable it:
+
+1. Push these changes to GitHub.
+2. In your repository settings, go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+
 ## Project Structure
 
 ```text
